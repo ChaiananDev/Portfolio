@@ -1,29 +1,55 @@
 :root {
   /* Colors */
+  color-scheme: light;
   --color-primary: #095146;
   --color-bg: #e9ffff;
   --color-surface: #ffffff;
   --color-text: #000000;
+  --color-btn-text: #ffffff;
 
   /* Layout */
   --max-width: 1200px;
   --container-pad: 2rem;
 
   /* Spacing */
-  --space-xs: 0.25rem; /* 4px */
-  --space-sm: 0.5rem;  /* 8px */
-  --space-md: 1rem;   /* 16px */
-  --space-lg: 2rem;   /* 32px */
-  --space-xl: 4rem;   /* 64px */
-  --space-2xl: 6rem;  /* 96px */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
 
+  /* Motion */
   --speed-fast: 0.2s;
   --speed-base: 0.4s;
   --speed-slow: 1.2s;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  
-  --font-main: 'Kanit', 'Noto Sans Thai', sans-serif;
-  --font-display: 'Kanit', sans-serif;
+
+  /* Font */
+  --font-main: "Kanit", "Noto Sans Thai", sans-serif;
+  --font-display: "Kanit", sans-serif;
+
+  /* Radius (เดิมหายไป ทำให้ .card-img พัง) */
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-primary: #3fd4bd;
+    --color-bg: #0b1514;
+    --color-surface: #13231f;
+    --color-text: #e9ffff;
+    --color-btn-text: #0b1514;
+  }
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #3fd4bd;
+  --color-bg: #0b1514;
+  --color-surface: #13231f;
+  --color-text: #e9ffff;
+  --color-btn-text: #0b1514;
 }
 
 *,
@@ -33,9 +59,9 @@
   margin: 0;
   padding: 0;
 }
-html{
+html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;  
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -68,11 +94,11 @@ ul {
 }
 
 .site-header {
-  position: sticky;             /* ติดขอบบนเมื่อเลื่อนถึง */
-  top: 0;                       /* ติดตรงขอบบนของจอ */
-  z-index: 10;                  /* อยู่หน้า section อื่น */
+  position: sticky; /* ติดขอบบนเมื่อเลื่อนถึง */
+  top: 0; /* ติดตรงขอบบนของจอ */
+  z-index: 10; /* อยู่หน้า section อื่น */
   padding-block: var(--space-md);
-  background: var(--color-bg);  /* ไม่ให้เนื้อหาโปร่งทะลุตอนเลื่อน */
+  background: var(--color-bg); /* ไม่ให้เนื้อหาโปร่งทะลุตอนเลื่อน */
   box-shadow: 0 2px 12px rgb(0 0 0 / 0.06);
 }
 
@@ -109,7 +135,7 @@ ul {
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 26px;                  /* ขนาดแตะง่ายบนมือถือ */
+  width: 26px; /* ขนาดแตะง่ายบนมือถือ */
   height: 44px;
   padding: 0;
   background: none;
@@ -123,8 +149,9 @@ ul {
   height: 2px;
   background: var(--color-text);
   border-radius: 2px;
-  transition: transform var(--speed-fast) var(--ease),
-              opacity var(--speed-fast) var(--ease);
+  transition:
+    transform var(--speed-fast) var(--ease),
+    opacity var(--speed-fast) var(--ease);
 }
 
 /* กดแล้ว เส้นบนกับล่างหมุนเป็นกากบาท */
@@ -145,18 +172,17 @@ ul {
   /* ...กฎเดิม... */
 }
 
-
 /* ============================================================
    4. HERO  (ส่วนบนสุด: ชื่อ + รูป + ข้อมูล)
    ============================================================ */
 .hero {
-  min-height: 100vh;            /* สูงเท่าจอ รูปจะชิดล่างได้จริง */
+  min-height: 100vh; /* สูงเท่าจอ รูปจะชิดล่างได้จริง */
   overflow: hidden;
 }
 
 .hero-inner {
   position: relative;
-  height: 100vh;                /* ให้ absolute ลูกอ้างอิงความสูงเต็มจอ */
+  height: 100vh; /* ให้ absolute ลูกอ้างอิงความสูงเต็มจอ */
   display: grid;
   place-items: center;
 }
@@ -190,10 +216,10 @@ ul {
 /* รูปคน วางกลาง-ล่าง ทับตัวอักษร */
 .hero-photo {
   position: absolute;
-  bottom: 0;                    /* ชิดขอบล่างของ hero */
+  bottom: 0; /* ชิดขอบล่างของ hero */
   left: 50%;
   transform: translateX(-50%);
-  height: 85%;                  /* สูงขึ้น ยอดรูปจะขึ้นไปทับตัวหนังสือ */
+  height: 85%; /* สูงขึ้น ยอดรูปจะขึ้นไปทับตัวหนังสือ */
   width: auto;
   z-index: 2;
   animation: fade-in var(--speed-slow) var(--ease) both;
@@ -202,14 +228,14 @@ ul {
 /* ข้อมูลซ้ายล่าง */
 .hero-info {
   position: absolute;
-  top: 5%;                       /* เริ่มจากขอบบน */
-  bottom: 0;                    /* ถึงขอบล่าง → สูงเท่า hero */
+  top: 5%; /* เริ่มจากขอบบน */
+  bottom: 0; /* ถึงขอบล่าง → สูงเท่า hero */
   left: 0;
   max-width: 320px;
   z-index: 3;
-  display: flex;                /* จัดลูกเป็นคอลัมน์ */
+  display: flex; /* จัดลูกเป็นคอลัมน์ */
   flex-direction: column;
-  justify-content: center;      /* จัดกลางแนวตั้ง */
+  justify-content: center; /* จัดกลางแนวตั้ง */
   animation: fade-up var(--speed-slow) var(--ease) 0.2s both;
 }
 
@@ -237,7 +263,6 @@ ul {
   gap: var(--space-sm);
   animation: fade-up var(--speed-slow) var(--ease) 0.4s both;
 }
-
 
 /* ============================================================
    5. COMPONENTS  (ส่วนที่ใช้ซ้ำได้ เช่น ปุ่ม, pill, card)
@@ -272,11 +297,12 @@ ul {
   border-radius: 999px;
   border: 2px solid var(--color-primary);
   background: var(--color-primary);
-  color: var(--color-surface);
+  color: var(--color-btn-text);
   font-weight: 500;
   text-decoration: none;
-  transition: transform var(--speed-fast) var(--ease),
-              box-shadow var(--speed-fast) var(--ease);
+  transition:
+    transform var(--speed-fast) var(--ease),
+    box-shadow var(--speed-fast) var(--ease);
 }
 
 .btn:hover {
@@ -327,8 +353,9 @@ ul {
   border-radius: 999px;
   background: var(--color-surface);
   border: 1px solid rgb(0 0 0 / 0.15);
-  transition: background var(--speed-fast) var(--ease),
-              color var(--speed-fast) var(--ease);
+  transition:
+    background var(--speed-fast) var(--ease),
+    color var(--speed-fast) var(--ease);
 }
 
 .tag:hover {
@@ -342,8 +369,9 @@ ul {
   background: black;
   border-radius: 8px;
   padding: var(--space-md);
-  transition: transform var(--speed-fast) var(--ease),
-              box-shadow var(--speed-fast) var(--ease);
+  transition:
+    transform var(--speed-fast) var(--ease),
+    box-shadow var(--speed-fast) var(--ease);
 }
 
 .card:hover {
@@ -378,6 +406,19 @@ ul {
   color: white;
 }
 
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgb(0 0 0 / 0.15);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: transform var(--speed-fast) var(--ease);
+}
+
+.theme-toggle:hover {
+  transform: rotate(15deg);
+}
 
 /* ============================================================
    6. SECTIONS  (แต่ละส่วนของหน้า)
@@ -391,7 +432,6 @@ ul {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-xl);
-  
 }
 
 /* Projects: 3 คอลัมน์ */
@@ -410,7 +450,6 @@ ul {
   margin-top: var(--space-md);
 }
 
-
 /* ============================================================
    7. ANIMATIONS  (@keyframes = ฉาก, เรียกใช้ด้วย animation)
    ============================================================ */
@@ -426,16 +465,21 @@ ul {
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* สำหรับ scroll reveal ใช้คู่กับ JS (ยังไม่ได้ใส่ใน HTML) */
 .reveal {
   opacity: 0;
   transform: translateY(var(--space-md));
-  transition: opacity var(--speed-base) var(--ease),
-              transform var(--speed-base) var(--ease);
+  transition:
+    opacity var(--speed-base) var(--ease),
+    transform var(--speed-base) var(--ease);
 }
 
 .reveal.is-visible {
@@ -458,10 +502,9 @@ ul {
    8. RESPONSIVE  (มือถือ < 768px)
    ============================================================ */
 @media (max-width: 767px) {
-
   :root {
-    --container-pad: 1.25rem;   /* ขอบข้างแคบลง */
-    --space-2xl: 4rem;          /* section ไม่ต้องเว้นยาวเท่า desktop */
+    --container-pad: 1.25rem; /* ขอบข้างแคบลง */
+    --space-2xl: 4rem; /* section ไม่ต้องเว้นยาวเท่า desktop */
   }
 
   /* Header: ซ้อนเป็น 2 แถว ให้ nav ลิงก์ไม่ล้น */
@@ -548,10 +591,19 @@ ul {
   }
 
   /* เรียงลำดับ: status | ขีด | Let's Talk | เมนู(แถวใหม่) */
-  .status        { order: 1; }
-  .menu-toggle   { display: flex; order: 2; }
-  .nav .btn      { order: 3; }
-  .nav-links     { order: 4; }
+  .status {
+    order: 1;
+  }
+  .menu-toggle {
+    display: flex;
+    order: 2;
+  }
+  .nav .btn {
+    order: 3;
+  }
+  .nav-links {
+    order: 4;
+  }
 
   /* ปุ่มขีดโชว์ */
   .menu-toggle {
@@ -585,7 +637,6 @@ ul {
    9. TABLET & IPAD  (768px – 1024px)
    ============================================================ */
 @media (min-width: 768px) and (max-width: 1024px) {
-
   :root {
     --container-pad: 2.5rem;
     --space-2xl: 5rem;
@@ -595,7 +646,7 @@ ul {
   .hero {
     min-height: 100vh;
   }
-  
+
   .hero-inner {
     position: relative;
     height: auto;
@@ -603,7 +654,7 @@ ul {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;    /* จัดกลางแนวตั้ง */
+    justify-content: center; /* จัดกลางแนวตั้ง */
     gap: var(--space-lg);
     padding-block: var(--space-lg);
   }
@@ -669,7 +720,6 @@ ul {
    10. IPAD LANDSCAPE & LAPTOP เล็ก  (1025px – 1280px)
    ============================================================ */
 @media (min-width: 1025px) and (max-width: 1280px) {
-
   /* Title: เล็กลงนิดให้มีที่หายใจ */
   .hero-title {
     font-size: clamp(3rem, 7.5vw, 6rem);
