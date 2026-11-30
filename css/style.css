@@ -298,7 +298,7 @@ ul {
 .card {
   /* background: var(--color-surface); */
   background: black;
-  border-radius: var(--radius);
+  border-radius: 8px;
   padding: var(--space-md);
   transition: transform var(--speed-fast) var(--ease),
               box-shadow var(--speed-fast) var(--ease);
@@ -579,6 +579,41 @@ ul {
   }
 
   /* Projects: 2 คอลัมน์ */
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   10. IPAD LANDSCAPE & LAPTOP เล็ก  (1025px – 1280px)
+   ============================================================ */
+@media (min-width: 1025px) and (max-width: 1280px) {
+
+  /* Title: เล็กลงนิดให้มีที่หายใจ */
+  .hero-title {
+    font-size: clamp(3rem, 7.5vw, 6rem);
+  }
+
+  /* Photo: เตี้ยลง ยอดหัวไม่ขึ้นไปชนตัวหนังสือมาก */
+  .hero-photo {
+    height: 75%;
+  }
+
+  /* Info: แคบลง กันทับรูป */
+  .hero-info {
+    max-width: 260px;
+  }
+
+  .role {
+    font-size: 1.6rem;
+  }
+
+  /* Social: ชิดขอบขวาให้มากขึ้น */
+  .social {
+    right: var(--space-sm);
+  }
+
+  /* Projects: 2 คอลัมน์ (3 ช่องแคบเกินไปบนจอนี้) */
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
