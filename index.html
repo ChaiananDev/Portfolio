@@ -1,139 +1,156 @@
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link rel="stylesheet" href="./css/style.css" />
-    <script src="script.js" defer></script>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;800&display=swap" rel="stylesheet"/>
-  </head>
-  <body>
-    <header class="site-header">
-      <nav class="container nav">
-        <span class="status">Available for New Project</span>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Work</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <a href="#contact" class="btn">Let's Talk →</a>
-      </nav>
-    </header>
 
-    <main>
-      <!-- ===== Hero ===== -->
-      <section class="hero">
-        <div class="container hero-inner">
-          <h1 class="hero-title">
-            <span class="outline">CHAIANAN</span>
-            <span class="solid">SIMACHAI</span>
-          </h1>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="./javascript/script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;800&display=swap" rel="stylesheet" />
+</head>
 
-          <img class="hero-photo" src="./asset/dicut-profile.png" alt="รูปของฉัน" />
+<body>
+  <header class="site-header">
+    <nav class="container nav">
+      <span class="status">Available for New Project</span>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="เปิดเมนู">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-          <div class="hero-info">
-            <h2 class="role">Web Developer</h2>
-            <p class="intro">
-              Junior Web Developer with a backend focus, experienced in building web applications with Laravel (PHP) and Django (Python). Developed RESTful APIs, designed authentication systems and relational database schemas, and applied MVC architecture to deliver maintainable, well-structured code.
-            </p>
-            <a href="#contact" class="btn btn--outline">Let's collaborate →</a>
-          </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-          <div class="social">
-            <a href="https://github.com/ChaiananDev" target="_blank">GitHub</a>
-            <a href="https://www.linkedin.com/in/chaianan-simachai-211611312/" target="_blank">LinkedIn</a>
-            <a href="https://www.facebook.com/chaianan.simachai/" target="_blank">Facebook</a>
-            <a href="mailto:chaianan.simachai@gmail.com">Email</a>
-          </div>
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1 class="hero-title">
+          <span class="outline">CHAIANAN</span>
+          <span class="solid">SIMACHAI</span>
+        </h1>
+        <img class="hero-photo" src="./asset/dicut-profile.png" alt="รูปของฉัน" />
+        <div class="hero-info">
+          <h2 class="role">Web Developer</h2>
+          <p class="intro">
+            Junior Web Developer with a backend focus, experienced in building web applications with Laravel (PHP) and
+            Django (Python). Developed RESTful APIs, designed authentication systems and relational database schemas,
+            and applied MVC architecture to deliver maintainable, well-structured code.
+          </p>
+          <a href="#contact" class="btn btn--outline">Let's collaborate →</a>
         </div>
-      </section>
 
-      <!-- ===== About ===== -->
-      <section id="about" class="section">
-        <div class="container about-grid">
-          <div>
-            <h2 class="section-title">About</h2>
-            <p>
-             Hi, I’m Chaianan, a junior web developer from Udon Thani, Thailand. I build web applications with Laravel and Django, with a focus on backend development, REST APIs, and database design. I’ve built an e-sports tournament system and a car rental system as university projects. I have also worked as a contract teacher, teaching graphic design and basic programming, and completed internships at a plastic cup screen-printing company and a computer repair shop (PN Computer), where I handled initial customer diagnosis and installed Windows and software.
-            </p>
-          </div>
-          <div>
-            <p>
-              My goal is to gain real-world experience and grow in a collaborative team. I want to write better code and use AI tools effectively, for debugging, learning new topics, and writing test cases I might miss. I’m also interested in building practical tools that solve everyday problems, such as an email management system that helps me track important messages, a personal finance tracker for expenses and taxes, and business management systems for the future.
-            </p>
-          </div>
+        <div class="social">
+          <a href="https://github.com/ChaiananDev" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/chaianan-simachai-211611312/" target="_blank">LinkedIn</a>
+          <a href="https://www.facebook.com/chaianan.simachai/" target="_blank">Facebook</a>
+          <a href="mailto:chaianan.simachai@gmail.com">Email</a>
         </div>
-      </section>
-
-      <!-- ===== Skills ===== -->
-      <section id="skills" class="section">
-        <div class="container">
-          <h2 class="section-title">Skills</h2>
-          <div class="tags">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Figma</span>
-            <span class="tag">GitHub</span>
-            <span class="tag">Python</span>
-            <span class="tag">PHP</span>
-            <span class="tag">System Analysis</span>
-            <span class="tag">Postman</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Django</span>
-            <span class="tag">Laravel</span>
-            <span class="tag">React</span>
-            <span class="tag">Tailwinds</span>
-            <span class="tag">Bootstrap</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== Projects ===== -->
-      <section id="projects" class="section">
-        <div class="container">
-          <h2 class="section-title">Projects</h2>
-
-          <div class="projects-grid">
-            <article class="card">
-              <div class="card-img"><img src="./asset/4.5.7 หน้าทดสอบการถ่ายทอดสด.png" alt="e-sport"></div>
-              <h3>E-sports Competition Management System (University Project)</h3>
-              <p>อธิบายสั้นๆ ว่าทำอะไร ใช้เทคโนโลยีอะไร</p>
-              <a href="#" class="card-link">ดูรายละเอียด →</a>
-            </article>
-
-            <article class="card">
-              <div class="card-img"></div>
-              <h3>Car rental system (University Project)</h3>
-              <p>อธิบายสั้นๆ ว่าทำอะไร ใช้เทคโนโลยีอะไร</p>
-              <a href="#" class="card-link">ดูรายละเอียด →</a>
-            </article>
-
-            <article class="card">
-              <div class="card-img"></div>
-              <h3>Autique Website (University Project)</h3>
-              <p>อธิบายสั้นๆ ว่าทำอะไร ใช้เทคโนโลยีอะไร</p>
-              <a href="#" class="card-link">ดูรายละเอียด →</a>
-            </article>
-          </div>
-      </section>
-
-      <!-- ===== Contact ===== -->
-      <section id="contact" class="section section--contact">
-        <div class="container">
-          <h2 class="section-title">Contact</h2>
-          <p>Open to collaborations and conversations. Feel free to get in touch.</p>
-          <a href="mailto:chaiananpeet2001@gmail.com" class="btn">chaiananpeet2001@gmail.com</a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container">
-        <p>© 2026 CHAIANAN</p>
       </div>
-    </footer>
-  </body>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div>
+          <h2 class="section-title">About</h2>
+          <p>
+            Hi, I’m Chaianan, a junior web developer from Udon Thani, Thailand. I build web applications with Laravel
+            and Django, with a focus on backend development, REST APIs, and database design. I’ve built an e-sports
+            tournament system and a car rental system as university projects. I have also worked as a contract teacher,
+            teaching graphic design and basic programming, and completed internships at a plastic cup screen-printing
+            company and a computer repair shop (PN Computer), where I handled initial customer diagnosis and installed
+            Windows and software.
+          </p>
+        </div>
+        <div>
+          <p>
+            My goal is to gain real-world experience and grow in a collaborative team. I want to write better code and
+            use AI tools effectively, for debugging, learning new topics, and writing test cases I might miss. I’m also
+            interested in building practical tools that solve everyday problems, such as an email management system that
+            helps me track important messages, a personal finance tracker for expenses and taxes, and business
+            management systems for the future.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Figma</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Python</span>
+          <span class="tag">PHP</span>
+          <span class="tag">System Analysis</span>
+          <span class="tag">Postman</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Django</span>
+          <span class="tag">Laravel</span>
+          <span class="tag">React</span>
+          <span class="tag">Tailwinds</span>
+          <span class="tag">Bootstrap</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+
+        <div class="projects-grid">
+          <article class="card">
+            <div class="card-img"><img src="./asset/4.5.7 หน้าทดสอบการถ่ายทอดสด.png" alt="e-sport"></div>
+            <h3>E-sports Competition Management System (University Project)</h3>
+            <p>อธิบายสั้นๆ ว่าทำอะไร ใช้เทคโนโลยีอะไร</p>
+            <a href="#" class="card-link">ดูรายละเอียด →</a>
+          </article>
+
+          <article class="card">
+            <div class="card-img"></div>
+            <h3>Car rental system (University Project)</h3>
+            <p>อธิบายสั้นๆ ว่าทำอะไร ใช้เทคโนโลยีอะไร</p>
+            <a href="#" class="card-link">ดูรายละเอียด →</a>
+          </article>
+
+          <article class="card">
+            <div class="card-img"></div>
+            <h3>Autique Website (University Project)</h3>
+            <p>อธิบายสั้นๆ ว่าทำอะไร ใช้เทคโนโลยีอะไร</p>
+            <a href="#" class="card-link">ดูรายละเอียด →</a>
+          </article>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section section--contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p>Open to collaborations and conversations. Feel free to get in touch.</p>
+        <a href="mailto:chaiananpeet2001@gmail.com" class="btn">chaiananpeet2001@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 CHAIANAN</p>
+    </div>
+  </footer>
+</body>
+
 </html>

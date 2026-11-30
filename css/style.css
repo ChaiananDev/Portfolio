@@ -103,6 +103,48 @@ ul {
   opacity: 0.7;
 }
 
+/* ปุ่มขีด 3 เส้น: ซ่อนบน desktop */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 26px;                  /* ขนาดแตะง่ายบนมือถือ */
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--speed-fast) var(--ease),
+              opacity var(--speed-fast) var(--ease);
+}
+
+/* กดแล้ว เส้นบนกับล่างหมุนเป็นกากบาท */
+.menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu-toggle {
+  display: none;
+  /* ...กฎเดิม... */
+}
+
 
 /* ============================================================
    4. HERO  (ส่วนบนสุด: ชื่อ + รูป + ข้อมูล)
@@ -498,6 +540,45 @@ ul {
   .section-title {
     margin-bottom: var(--space-md);
   }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  /* เรียงลำดับ: status | ขีด | Let's Talk | เมนู(แถวใหม่) */
+  .status        { order: 1; }
+  .menu-toggle   { display: flex; order: 2; }
+  .nav .btn      { order: 3; }
+  .nav-links     { order: 4; }
+
+  /* ปุ่มขีดโชว์ */
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* เมนูซ่อนไว้ก่อน */
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding-block: var(--space-sm);
+    border-top: 1px solid rgb(0 0 0 / 0.1);
+  }
+
+  /* กดขีดแล้ว โชว์เมนู */
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: var(--space-md) 0;
+    font-size: 1.05rem;
+    border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  }
 }
 
 /* ============================================================
@@ -514,7 +595,7 @@ ul {
   .hero {
     min-height: 100vh;
   }
-
+  
   .hero-inner {
     position: relative;
     height: auto;
