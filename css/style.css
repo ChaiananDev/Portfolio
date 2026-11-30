@@ -411,3 +411,175 @@ ul {
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   8. RESPONSIVE  (มือถือ < 768px)
+   ============================================================ */
+@media (max-width: 767px) {
+
+  :root {
+    --container-pad: 1.25rem;   /* ขอบข้างแคบลง */
+    --space-2xl: 4rem;          /* section ไม่ต้องเว้นยาวเท่า desktop */
+  }
+
+  /* Header: ซ้อนเป็น 2 แถว ให้ nav ลิงก์ไม่ล้น */
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .nav-links {
+    gap: var(--space-md);
+    font-size: 0.9rem;
+  }
+
+  .hero,
+  .hero-inner {
+    min-height: auto;
+    height: auto;
+  }
+
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    padding-block: var(--space-lg);
+  }
+
+  .hero-title {
+    position: static;
+    align-self: center;
+    margin-top: 0;
+    text-align: center;
+    font-size: clamp(2.5rem, 13vw, 4rem);
+  }
+
+  /* รูปกลับมาอยู่ใน flow ไม่ลอยทับ */
+  .hero-photo {
+    position: relative;
+    left: auto;
+    transform: none;
+    height: auto;
+    width: min(80%, 320px);
+    bottom: auto;
+  }
+
+  /* ข้อมูลกลับมาอยู่ใต้รูป จัดกลาง */
+  .hero-info {
+    position: static;
+    max-width: 100%;
+    text-align: center;
+    display: block;
+  }
+
+  /* Social: เรียงแนวนอนใต้ข้อมูล */
+  .social {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* About: 1 คอลัมน์ */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  /* Projects: 1 คอลัมน์ */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Section title เล็กลงนิด */
+  .section-title {
+    margin-bottom: var(--space-md);
+  }
+}
+
+/* ============================================================
+   9. TABLET & IPAD  (768px – 1024px)
+   ============================================================ */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  :root {
+    --container-pad: 2.5rem;
+    --space-2xl: 5rem;
+  }
+
+  /* Hero: เรียงแนวตั้งเหมือน mobile */
+  .hero {
+    min-height: 100vh;
+  }
+
+  .hero-inner {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;    /* จัดกลางแนวตั้ง */
+    gap: var(--space-lg);
+    padding-block: var(--space-lg);
+  }
+
+  /* Title: กลางจอ เหนือรูป */
+  .hero-title {
+    position: static;
+    align-self: center;
+    margin-top: 0;
+    text-align: center;
+    font-size: clamp(3.5rem, 12vw, 6rem);
+  }
+
+  /* Photo: อยู่ใน flow ไม่ลอยทับ */
+  .hero-photo {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    height: auto;
+    width: min(60%, 360px);
+    z-index: 2;
+  }
+
+  /* Info: ใต้รูป จัดกลาง */
+  .hero-info {
+    position: static;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    max-width: 480px;
+    text-align: center;
+    display: block;
+  }
+
+  .role {
+    font-size: 1.6rem;
+  }
+
+  /* Social: แถวนอนใต้ข้อมูล */
+  .social {
+    position: static;
+    right: auto;
+    transform: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* About: 2 คอลัมน์ gap เล็กลง */
+  .about-grid {
+    gap: var(--space-lg);
+  }
+
+  /* Projects: 2 คอลัมน์ */
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
