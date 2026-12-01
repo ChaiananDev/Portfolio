@@ -43,6 +43,7 @@
     --color-btn-text: #0b1514;
   }
 }
+
 html[data-theme="dark"] {
   color-scheme: dark;
   --color-primary: #3fd4bd;
@@ -169,9 +170,7 @@ ul {
 
 .menu-toggle {
   display: none;
-  /* ...กฎเดิม... */
 }
-
 /* ============================================================
    4. HERO  (ส่วนบนสุด: ชื่อ + รูป + ข้อมูล)
    ============================================================ */
@@ -341,26 +340,133 @@ ul {
   margin-bottom: var(--space-lg);
 }
 
-/* Tag (skills) */
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
+/* ============================================================
+   SKILLS  (หัวข้อ + ตัวกรอง + การ์ดแบ่งหมวด)
+   ============================================================ */
+
+/* หัวข้อ กลางจอ */
+.skills-head {
+  text-align: center;
+  margin-bottom: var(--space-xl);
 }
 
-.tag {
+.skills-head .section-title {
+  margin-bottom: var(--space-sm);
+}
+
+.skills-label {
+  display: inline-block;
   padding: var(--space-xs) var(--space-md);
   border-radius: 999px;
   background: var(--color-surface);
-  border: 1px solid rgb(0 0 0 / 0.15);
-  transition:
-    background var(--speed-fast) var(--ease),
-    color var(--speed-fast) var(--ease);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
 }
 
-.tag:hover {
+.skills-sub {
+  opacity: 0.75;
+}
+
+/* กริด การ์ด */
+.skill-panels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+}
+
+.skill-panel {
+  background: var(--color-surface);
+  border-radius: 16px;
+  padding: var(--space-lg);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.06);
+}
+
+/* หัวการ์ด: ไอคอน + ชื่อ + เปอร์เซ็นต์ */
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.panel-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-primary);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.panel-head h3 {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.panel-level {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+/* แถบระดับ */
+.panel-bar {
+  height: 6px;
+  background: var(--color-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: var(--space-lg);
+}
+
+.panel-bar span {
+  display: block;
+  width: var(--level);
+  height: 100%;
   background: var(--color-primary);
-  color: var(--color-surface);
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: panel-grow 1s var(--ease) 0.3s both;
+}
+
+@keyframes panel-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* รายการ 2 คอลัมน์ มีจุดนำหน้า */
+.panel-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.panel-list li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.95rem;
+}
+
+.panel-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
 }
 
 /* Card (projects) */
@@ -473,20 +579,6 @@ ul {
   }
 }
 
-/* สำหรับ scroll reveal ใช้คู่กับ JS (ยังไม่ได้ใส่ใน HTML) */
-.reveal {
-  opacity: 0;
-  transform: translateY(var(--space-md));
-  transition:
-    opacity var(--speed-base) var(--ease),
-    transform var(--speed-base) var(--ease);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* ปิด animation สำหรับคนที่ตั้งค่าลดการเคลื่อนไหว */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -495,6 +587,9 @@ ul {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .panel-bar span {
+    animation: none;
   }
 }
 
@@ -630,6 +725,10 @@ ul {
     padding: var(--space-md) 0;
     font-size: 1.05rem;
     border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  }
+
+  .skill-panels {
+    grid-template-columns: 1fr;
   }
 }
 

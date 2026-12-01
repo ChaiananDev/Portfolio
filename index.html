@@ -14,7 +14,7 @@
 
   <header class="site-header">
     <nav class="container nav">
-      <span class="status"> Available for New Project 
+      <span class="status"> Available for New Project
         <!-- <button class="theme-toggle" aria-label="สลับโหมดสว่าง/มืด">
           <span class="theme-icon">🌙</span>
         </button> -->
@@ -92,23 +92,71 @@
     <!-- ===== Skills ===== -->
     <section id="skills" class="section">
       <div class="container">
-        <h2 class="section-title">Skills</h2>
-        <div class="tags">
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Figma</span>
-          <span class="tag">GitHub</span>
-          <span class="tag">Python</span>
-          <span class="tag">PHP</span>
-          <span class="tag">System Analysis</span>
-          <span class="tag">Postman</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Django</span>
-          <span class="tag">Laravel</span>
-          <span class="tag">React</span>
-          <span class="tag">Tailwinds</span>
-          <span class="tag">Bootstrap</span>
+        <div class="skills-head">
+          <span class="skills-label">My Expertise</span>
+          <h2 class="section-title">Skills</h2>
+          <p class="skills-sub">ภาษาและเครื่องมือที่ใช้สร้างเว็บและระบบ</p>
+        </div>
+
+        <div class="skill-panels">
+          <article class="skill-panel reveal" data-cat="frontend" style="--level: 90%">
+            <header class="panel-head">
+              <span class="panel-icon">&lt;/&gt;</span>
+              <h3>Frontend Development</h3>
+              <span class="panel-level">90%</span>
+            </header>
+            <div class="panel-bar"><span></span></div>
+            <ul class="panel-list">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>React</li>
+              <li>Tailwind CSS</li>
+              <li>Bootstrap</li>
+            </ul>
+          </article>
+
+          <article class="skill-panel reveal" data-cat="backend" style="--level: 75%; --delay: 0.1s">
+            <header class="panel-head">
+              <span class="panel-icon">{ }</span>
+              <h3>Backend Development</h3>
+              <span class="panel-level">75%</span>
+            </header>
+            <div class="panel-bar"><span></span></div>
+            <ul class="panel-list">
+              <li>PHP</li>
+              <li>Laravel</li>
+              <li>Django</li>
+              <li>Python</li>
+              <li>SQL</li>
+            </ul>
+          </article>
+
+          <article class="skill-panel reveal" data-cat="design" style="--level: 70%; --delay: 0.2s">
+            <header class="panel-head">
+              <span class="panel-icon">✎</span>
+              <h3>Design &amp; Analysis</h3>
+              <span class="panel-level">70%</span>
+            </header>
+            <div class="panel-bar"><span></span></div>
+            <ul class="panel-list">
+              <li>Figma</li>
+              <li>System Analysis</li>
+            </ul>
+          </article>
+
+          <article class="skill-panel reveal" data-cat="tools" style="--level: 80%; --delay: 0.3s">
+            <header class="panel-head">
+              <span class="panel-icon">⚙</span>
+              <h3>Tools</h3>
+              <span class="panel-level">80%</span>
+            </header>
+            <div class="panel-bar"><span></span></div>
+            <ul class="panel-list">
+              <li>GitHub</li>
+              <li>Postman</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
