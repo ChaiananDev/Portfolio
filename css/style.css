@@ -385,6 +385,7 @@ ul {
   padding: var(--space-lg);
   box-shadow: 0 2px 10px rgb(0 0 0 / 0.06);
 }
+.skill-panel:last-child { grid-column: 1 / -1; }
 
 /* หัวการ์ด: ไอคอน + ชื่อ + เปอร์เซ็นต์ */
 .panel-head {
@@ -441,8 +442,12 @@ ul {
 }
 
 @keyframes panel-grow {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* รายการ 2 คอลัมน์ มีจุดนำหน้า */
@@ -510,20 +515,6 @@ ul {
   font-weight: 500;
   text-decoration: none;
   color: white;
-}
-
-.theme-toggle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgb(0 0 0 / 0.15);
-  background: var(--color-surface);
-  cursor: pointer;
-  transition: transform var(--speed-fast) var(--ease);
-}
-
-.theme-toggle:hover {
-  transform: rotate(15deg);
 }
 
 /* ============================================================
@@ -601,7 +592,10 @@ ul {
     --container-pad: 1.25rem; /* ขอบข้างแคบลง */
     --space-2xl: 4rem; /* section ไม่ต้องเว้นยาวเท่า desktop */
   }
-
+  .skill-panels {
+    grid-template-columns: 1fr;
+  }
+  
   /* Header: ซ้อนเป็น 2 แถว ให้ nav ลิงก์ไม่ล้น */
   .nav {
     flex-wrap: wrap;
